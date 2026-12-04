@@ -2,6 +2,7 @@ import StyleDictionary from 'style-dictionary';
 import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
+import { buildIOS } from './build-ios.mjs';
 
 const __dir = dirname(fileURLToPath(import.meta.url));
 const tmp = join(__dir, '.build-tmp');
@@ -99,6 +100,9 @@ await buildTokens(join(tmp, 'primitives.json'), 'tokens.primitives.css', 'css/va
 // Composite type tokens (--sn-type-*) — hand-authored CSS, copied verbatim to dist.
 // Not generated from Figma JSON: font shorthands (and % line-heights) aren't exportable yet.
 copyFileSync(join(__dir, 'foundations/typography/type-tokens.css'), join(__dir, 'dist/tokens.typography.css'));
+
+// iOS: color sets + Swift constants, consumed as a Swift package (Package.swift at the repo root)
+await buildIOS(tmp, __dir);
 
 // Clean up temp files
 rmSync(tmp, { recursive: true });

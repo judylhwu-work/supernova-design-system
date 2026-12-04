@@ -35,7 +35,7 @@
 /* ── Label ────────────────────────────────────────────────── */
 
 .sn-field-label {
-  font: var(--sn-type-label-md-regular);
+  font: var(--sn-type-text-md-regular);
   color: var(--sn-text-1);
 }
 
@@ -161,7 +161,7 @@
 /* ── Helper / validation text ─────────────────────────────── */
 
 .sn-field-helper {
-  font: var(--sn-type-label-sm-regular);
+  font: var(--sn-type-text-sm-regular);
   color: var(--sn-text-3);
 }
 

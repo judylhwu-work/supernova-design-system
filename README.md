@@ -26,8 +26,11 @@ supernova-design-system/
 │   ├── tokens.light.css
 │   ├── tokens.dark.css
 │   ├── tokens.primitives.css
-│   └── tokens.typography.css   ← composite --sn-type-* tokens
+│   ├── tokens.typography.css   ← composite --sn-type-* tokens
+│   └── ios/SupernovaTokens/    ← Swift package target: Supernova.swift + Supernova.xcassets
 ├── build.mjs          ← Style Dictionary build script
+├── build-ios.mjs      ← iOS output (called by build.mjs)
+├── Package.swift      ← makes this repo a Swift package for iOS apps
 ├── SYSTEM.md          ← full token reference and system rules
 └── design-system.html ← visual component preview
 ```
@@ -67,6 +70,27 @@ function toggleTheme(dark) {
   document.getElementById('tokens-dark').disabled = !dark;
 }
 ```
+
+---
+
+## Using in an iOS app
+
+This repo is a Swift package. In Xcode: **File → Add Package Dependencies**, paste
+`https://github.com/judylhwu-work/supernova-design-system`, pick the `main` branch, add `SupernovaTokens`.
+
+```swift
+import SupernovaTokens
+
+Text("Hello").foregroundStyle(Supernova.text._1)
+    .padding(Supernova.spacing.md)
+    .background(Supernova.surface.brand.pink.action.main)
+```
+
+- Names mirror the token paths: `surface/brand/pink/action/main` → `Supernova.surface.brand.pink.action.main` (CSS: `--sn-surface-brand-pink-action-main`).
+- Kebab-case becomes camelCase (`low-medium` → `lowMedium`); names starting with a digit get `_` (`text/1` → `text._1`, `spacing/2xl` → `spacing._2xl`); `$root` tokens are `.default`.
+- Colors switch with the device's light/dark setting on their own. Numbers (spacing, radius, border width) are `CGFloat`.
+- Never edit `dist/ios` by hand and never copy hex values into an app. Change the tokens, run the build, commit; apps pick it up with **File → Packages → Update to Latest Package Versions**.
+- Typography isn't exported to iOS yet.
 
 ---
 
